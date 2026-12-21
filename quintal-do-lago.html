@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quintal do Lago — Seu evento, do seu jeito</title>
+    <meta name="description"
+        content="Quintal do Lago: espaço para eventos em Nova Odessa. Conforto, estrutura e liberdade para você organizar seu momento do seu jeito.">
+    <style>
+        :root {
+            --bg: #f4f6dc;
+            --surface: #fbfbea;
+            --ink: #6a5d3f;
+            --muted: #77745e;
+            --line: #d9ddbd;
+            --accent: #b7be85;
+            --accent2: #b7be85;
+            --dark: #6a5d3f;
+            --radius: 22px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.55
+        }
+
+        button,
+        a {
+            font: inherit
+        }
+
+        .app {
+            min-height: 100vh;
+            background: var(--bg)
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(244, 246, 220, .96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .navin {
+            max-width: 1160px;
+            margin: auto;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--ink)
+        }
+
+        .brand-logo {
+            display: block;
+            width: 210px;
+            height: auto;
+            max-height: 76px;
+            object-fit: contain
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: .02em
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font: 12px Arial, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            font: 14px Arial, sans-serif
+        }
+
+        .links a {
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        .navcta {
+            background: var(--dark);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font: 600 13px Arial, sans-serif
+        }
+
+        .hero {
+            max-width: 1160px;
+            margin: auto;
+            padding: 68px 22px 54px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 44px;
+            align-items: center
+        }
+
+        .eyebrow {
+            font: 600 12px Arial, sans-serif;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #858b5e;
+            margin-bottom: 18px
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 76px);
+            line-height: .98;
+            margin: 0 0 22px;
+            letter-spacing: -.045em;
+            font-weight: 500
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 0 30px
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 14px 21px;
+            font: 600 14px Arial, sans-serif
+        }
+
+        .primary {
+            background: var(--dark);
+            color: #fff
+        }
+
+        .secondary {
+            border: 1px solid var(--dark);
+            color: var(--dark)
+        }
+
+        .hero-art {
+            min-height: 490px;
+            border-radius: 38px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #6a5d3f 0%, #aab384 52%, #dfe4b9 100%);
+            box-shadow: 0 20px 60px rgba(30, 48, 42, .14);
+            background-image: url('assets/fotos/entrada.webp');
+            background-size: cover;
+        }
+
+        .sun {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #f4f6dc;
+            right: 16%;
+            top: 13%;
+            opacity: .9
+        }
+
+        .hill {
+            position: absolute;
+            left: -10%;
+            right: -10%;
+            bottom: 0;
+            height: 58%;
+            background: #6a5d3f;
+            border-radius: 50% 50% 0 0/28% 28% 0 0;
+            transform: rotate(-4deg)
+        }
+
+        .water {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 12%;
+            height: 23%;
+            border-radius: 50%;
+            background: rgba(191, 210, 195, .45);
+            transform: rotate(-5deg)
+        }
+
+        .hero-card {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+            background: rgba(255, 253, 248, .94);
+            padding: 18px 20px;
+            border-radius: 18px;
+            max-width: 270px
+        }
+
+        .hero-card strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 500
+        }
+
+        .hero-card span {
+            font: 12px Arial, sans-serif;
+            color: var(--muted)
+        }
+
+        .section {
+            padding: 84px 22px
+        }
+
+        .section.alt {
+            background: #edf0d2
+        }
+
+        .inner {
+            max-width: 1160px;
+            margin: auto
+        }
+
+        .section-head {
+            max-width: 700px;
+            margin-bottom: 36px
+        }
+
+        .section h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.05;
+            font-weight: 500;
+            letter-spacing: -.035em;
+            margin: 0 0 14px
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 17px;
+            margin: 0
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 27px
+        }
+
+        .card .icon {
+            font-size: 26px;
+            margin-bottom: 14px
+        }
+
+        .card h3 {
+            font-size: 21px;
+            font-weight: 500;
+            margin: 0 0 8px
+        }
+
+        .card p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 15px
+        }
+
+        .experience {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center
+        }
+
+        .list {
+            display: grid;
+            gap: 12px
+        }
+
+        .item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start
+        }
+
+        .check {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #e5e9c8;
+            display: grid;
+            place-items: center;
+            flex: none;
+            font: 700 13px Arial, sans-serif
+        }
+
+        .item strong {
+            display: block;
+            font-size: 16px
+        }
+
+        .item span {
+            display: block;
+            color: var(--muted);
+            font: 14px Arial, sans-serif;
+            margin-top: 2px
+        }
+
+        .visual {
+            min-height: 430px;
+            border-radius: 32px;            
+            position: relative;
+            overflow: hidden;
+            background-image: url('assets/fotos/interna.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .visual:before {
+            content: '';
+            position: absolute;
+            inset: 10% 8% 0;
+            background: rgba(255, 253, 248, .36);
+            border-radius: 50% 50% 0 0
+        }
+
+        .visual:after {
+            content: 'QUINTAL\A DO LAGO';
+            white-space: pre;
+            position: absolute;
+            left: 30px;
+            bottom: 28px;
+            color: white;
+            font: 500 38px/1 Georgia, serif;
+            letter-spacing: -.04em
+        }
+
+        .pricing {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 18px
+        }
+
+        .price-card {
+            background: var(--dark);
+            color: white;
+            border-radius: var(--radius);
+            padding: 32px
+        }
+
+        .price-card h3 {
+            font-weight: 500;
+            font-size: 27px;
+            margin: 0 0 8px
+        }
+
+        .price-note {
+            color: #e5e8ce;
+            font: 14px Arial, sans-serif
+        }
+
+        .prices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: rgba(255, 255, 255, .20);
+            margin: 24px 0;
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .price {
+            padding: 17px;
+            background: rgba(255, 255, 255, .04)
+        }
+
+        .price span {
+            display: block;
+            color: #e5e8ce;
+            font: 12px Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .price strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 3px
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 30px
+        }
+
+        .info-card h3 {
+            font-size: 25px;
+            font-weight: 500;
+            margin-top: 0
+        }
+
+        .info-card ul {
+            padding-left: 18px;
+            color: var(--muted)
+        }
+
+        .faq {
+            display: grid;
+            gap: 10px;
+            max-width: 850px
+        }
+
+        .faq details {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 17px 19px
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .faq p {
+            color: var(--muted);
+            margin: 10px 0 0;
+            font-size: 15px
+        }
+
+        .cta {
+            background: var(--dark);
+            color: #fff;
+            border-radius: 30px;
+            padding: 52px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px
+        }
+
+        .cta h2 {
+            margin: 0 0 8px;
+            font-size: 42px;
+            font-weight: 500
+        }
+
+        .cta p {
+            margin: 0;
+            color: #e5e8ce
+        }
+
+        .cta .primary {
+            background: #fff;
+            color: var(--dark)
+        }
+
+        footer {
+            padding: 28px 22px;
+            color: var(--muted);
+            font: 12px Arial, sans-serif
+        }
+
+        .footerin {
+            max-width: 1160px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        @media(max-width:800px) {
+            .links {
+                display: none
+            }
+
+            .hero,
+            .experience,
+            .pricing {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                padding-top: 42px
+            }
+
+            .hero-art {
+                min-height: 380px;
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            .section {
+                padding: 62px 20px
+            }
+
+            .cta {
+                padding: 35px 25px;
+                display: block
+            }
+
+            .cta .btn {
+                margin-top: 22px
+            }
+
+            .footerin {
+                display: block
+            }
+
+            .footerin div+div {
+                margin-top: 8px
+            }
+
+            .prices {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero h1 {
+                font-size: 48px
+            }
+
+            .prices {
+                grid-template-columns: 1fr
+            }
+
+            .navin {
+                padding: 12px 16px
+            }
+
+            .brand-logo {
+                width: 165px;
+                max-height: 62px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="nav">
+            <div class="navin"><a class="brand" href="#top" aria-label="Quintal do Lago — início"><img
+                        class="brand-logo" src="assets/logo/quintal-do-lago-logo.webp" alt="Quintal do Lago"></a>
+                <div class="links"><a href="#espaco">O espaço</a><a href="#estrutura">Estrutura</a><a
+                        href="#valores">Valores</a><a href="#duvidas">Dúvidas</a></div><a class="navcta"
+                    href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20a%20disponibilidade%20do%20Quintal%20do%20Lago."
+                    target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </nav>
+        <main id="top">
+            <section class="hero">
+                <div>
+                    <div class="eyebrow">Nova Odessa · São Paulo</div>
+                    <h1>Seu evento.<br>Seu quintal.</h1>
+                    <p>Um espaço confortável e versátil para reunir quem importa — com estrutura para você aproveitar o
+                        dia e liberdade para montar o evento do seu jeito.</p>
+                    <div class="actions"><a class="btn primary"
+                            href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20a%20disponibilidade%20do%20Quintal%20do%20Lago."
+                            target="_blank" rel="noopener">Consultar disponibilidade →</a><a class="btn secondary"
+                            href="#espaco">Conhecer o espaço</a></div>
+                </div>
+                <div class="hero-art">
+                    <div class="hero-card"><strong>Um dia inteiro para aproveitar.</strong><span>Locações para
+                            encontros, comemorações e eventos particulares.</span></div>
+                </div>
+            </section>
+            <section class="section alt" id="espaco">
+                <div class="inner">
+                    <div class="section-head">
+                        <div class="eyebrow">O espaço</div>
+                        <h2>Feito para receber sem deixar o conforto de lado.</h2>
+                        <p>Um ambiente pensado para encontros descontraídos, com áreas integradas e uma estrutura
+                            prática para quem quer celebrar sem complicação.</p>
+                    </div>
+                    <div class="grid3">
+                        <article class="card">
+                            <div class="icon">◌</div>
+                            <h3>Até cerca de 50 convidados</h3>
+                            <p>Uma escala confortável para aniversários, confraternizações, encontros familiares e
+                                pequenas celebrações.</p>
+                        </article>
+                        <article class="card">
+                            <div class="icon">⌂</div>
+                            <h3>Estrutura completa</h3>
+                            <p>Cozinha e churrasqueira equipadas, mobiliário, banheiros, internet e itens essenciais
+                                para o dia.</p>
+                        </article>
+                        <article class="card">
+                            <div class="icon">☼</div>
+                            <h3>Liberdade para montar</h3>
+                            <p>Você organiza o evento conforme seu estilo, levando fornecedores e decoração que façam
+                                sentido para a ocasião.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <!-- Fotos reais do espaço poderão ser adicionadas em assets/fotos/ e incorporadas em uma galeria nesta seção. -->
+            <section class="section" id="estrutura">
+                <div class="inner experience">
+                    <div>
+                        <div class="eyebrow">O que você encontra</div>
+                        <h2>Uma estrutura que trabalha a favor do seu evento.</h2>
+                        <div class="list">
+                            <div class="item">
+                                <div class="check">✓</div>
+                                <div><strong>10 mesas + 40 cadeiras</strong><span>Mais 4 cadeiras resistentes para
+                                        apoio.</span></div>
+                            </div>
+                            <div class="item">
+                                <div class="check">✓</div>
+                                <div><strong>Cozinha e churrasqueira</strong><span>Fogão, forno, geladeira, freezer,
+                                        grelhas e utensílios.</span></div>
+                            </div>
+                            <div class="item">
+                                <div class="check">✓</div>
+                                <div><strong>Som e conectividade</strong><span>Caixa Harman Kardon e internet
+                                        disponível.</span></div>
+                            </div>
+                            <div class="item">
+                                <div class="check">✓</div>
+                                <div><strong>Banheiros preparados</strong><span>Incluindo banheiro acessível e
+                                        fraldário.</span></div>
+                            </div>
+                            <div class="item">
+                                <div class="check">✓</div>
+                                <div><strong>Limpeza e organização</strong><span>A taxa de organização contempla a
+                                        preparação e a limpeza geral do espaço.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual"></div>
+                </div>
+            </section>
+            <section class="section alt" id="valores">
+                <div class="inner">
+                    <div class="section-head">
+                        <div class="eyebrow">Locação</div>
+                        <h2>Escolha o formato que combina com seu evento.</h2>
+                        <p>Valores de referência atuais. A disponibilidade e condições finais são confirmadas pelo
+                            WhatsApp.</p>
+                    </div>
+                    <div class="pricing">
+                        <div class="price-card">
+                            <h3>Diárias e finais de semana</h3>
+                            <div class="price-note">Período padrão de uso: 08h às 22h.</div>
+                            <div class="prices">
+                                <div class="price"><span>Seg–Qui</span><strong>R$ 700</strong></div>
+                                <div class="price"><span>Sexta</span><strong>R$ 900</strong></div>
+                                <div class="price"><span>Sáb ou Dom</span><strong>R$ 900</strong></div>
+                                <div class="price"><span>Sex + Sáb</span><strong>R$ 1.600</strong></div>
+                                <div class="price"><span>Sex–Dom</span><strong>R$ 2.300</strong></div>
+                                <div class="price"><span>Natal / Ano Novo</span><strong>R$ 1.700</strong></div>
+                            </div><a class="btn primary"
+                                href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20quero%20consultar%20uma%20data%20para%20locação%20do%20Quintal%20do%20Lago."
+                                target="_blank" rel="noopener">Consultar uma data</a>
+                        </div>
+                        <div class="info-card">
+                            <h3>O que está incluído</h3>
+                            <ul>
+                                <li>Uso do espaço durante o período contratado.</li>
+                                <li>Mobiliário e estrutura disponíveis no local.</li>
+                                <li>Utensílios e equipamentos conforme inventário.</li>
+                                <li>Organização e limpeza geral do espaço.</li>
+                                <li>Internet e caixa de som disponível.</li>
+                            </ul>
+                            <p style="color:var(--muted);font:13px Arial,sans-serif">Itens especiais, fornecedores e
+                                necessidades específicas podem ser combinados antecipadamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="duvidas">
+                <div class="inner">
+                    <div class="section-head">
+                        <div class="eyebrow">Dúvidas frequentes</div>
+                        <h2>Antes de reservar.</h2>
+                    </div>
+                    <div class="faq">
+                        <details>
+                            <summary>Quantas pessoas o espaço comporta?</summary>
+                            <p>A referência de conforto é de aproximadamente 50 convidados. Para eventos específicos,
+                                vale conversar conosco para avaliar a configuração.</p>
+                        </details>
+                        <details>
+                            <summary>Qual é o horário da locação?</summary>
+                            <p>O período de referência é das 08h às 22h. As condições exatas ficam definidas no contrato
+                                de locação.</p>
+                        </details>
+                        <details>
+                            <summary>Posso levar meu próprio buffet e fornecedores?</summary>
+                            <p>Sim. A proposta do espaço é oferecer liberdade para você montar o evento com os
+                                fornecedores que preferir, observadas as regras de uso e segurança.</p>
+                        </details>
+                        <details>
+                            <summary>O espaço tem piscina?</summary>
+                            <p>Não. O Quintal do Lago é pensado como um espaço de convivência e eventos, sem depender de
+                                piscina para a experiência.</p>
+                        </details>
+                        <details>
+                            <summary>Como faço para consultar uma data?</summary>
+                            <p>Clique em qualquer botão de WhatsApp e envie a data desejada, o tipo de evento e uma
+                                estimativa de convidados. Retornaremos com a disponibilidade e as condições.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="inner">
+                    <div class="cta">
+                        <div>
+                            <h2>Vamos reservar seu dia?</h2>
+                            <p>Conte a data, o tipo de evento e quantas pessoas você imagina receber.</p>
+                        </div><a class="btn primary"
+                            href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20quero%20consultar%20a%20disponibilidade%20do%20Quintal%20do%20Lago.%20Data:%20%20Evento:%20%20Convidados:%20"
+                            target="_blank" rel="noopener">Falar pelo WhatsApp →</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="footerin">
+                <div>Quintal do Lago · Nova Odessa/SP</div>
+                <div>Eventos particulares · Reservas pelo WhatsApp</div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
