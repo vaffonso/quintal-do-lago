@@ -4,9 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Quintal do Lago — Seu evento, do seu jeito</title>
-    <meta name="description"
-        content="Quintal do Lago: espaço para eventos em Nova Odessa. Conforto, estrutura e liberdade para você organizar seu momento do seu jeito.">
+    <title>Quintal do Lago | Espaço para eventos em Nova Odessa</title>
+    <meta name="description" content="Conheça o Quintal do Lago, espaço para eventos e celebrações em Nova Odessa. Veja a estrutura, avaliações e localização e consulte datas pelo WhatsApp.">
     <style>
         :root {
             --bg: #f4f6dc;
@@ -573,6 +572,17 @@
                 max-height: 62px
             }
         }
+    
+        .reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+        .review-stars{color:#9a8748;letter-spacing:.12em;font:18px Arial,sans-serif;margin-bottom:12px}
+        .review-card p{color:var(--muted);font-size:15px;margin:0 0 16px}
+        .review-card strong{font-size:15px;font-weight:600}
+        .map-wrap{overflow:hidden;border-radius:24px;border:1px solid var(--line);background:var(--surface);box-shadow:0 12px 35px rgba(30,48,42,.08)}
+        .map-wrap iframe{display:block;width:100%;height:420px;border:0}
+        .map-actions{margin-top:20px}
+        @media(max-width:760px){.reviews-grid{grid-template-columns:1fr}.map-wrap iframe{height:340px}.links{gap:12px;flex-wrap:wrap;justify-content:center}.navin{flex-wrap:wrap}}
+
     </style>
 </head>
 
@@ -581,8 +591,7 @@
         <nav class="nav">
             <div class="navin"><a class="brand" href="#top" aria-label="Quintal do Lago — início"><img
                         class="brand-logo" src="assets/logo/quintal-do-lago-logo.webp" alt="Quintal do Lago"></a>
-                <div class="links"><a href="#espaco">O espaço</a><a href="#estrutura">Estrutura</a><a
-                        href="#valores">Valores</a><a href="#duvidas">Dúvidas</a></div><a class="navcta"
+                <div class="links"><a href="#espaco">O espaço</a><a href="#estrutura">Estrutura</a><a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a><a href="#duvidas">Dúvidas</a></div><a class="navcta"
                     href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20a%20disponibilidade%20do%20Quintal%20do%20Lago."
                     target="_blank" rel="noopener">WhatsApp</a>
             </div>
@@ -671,44 +680,61 @@
                     <div class="visual"></div>
                 </div>
             </section>
-            <section class="section alt" id="valores">
+
+            <section class="section alt" id="avaliacoes">
                 <div class="inner">
                     <div class="section-head">
-                        <div class="eyebrow">Locação</div>
-                        <h2>Escolha o formato que combina com seu evento.</h2>
-                        <p>Valores de referência atuais. A disponibilidade e condições finais são confirmadas pelo
-                            WhatsApp.</p>
+                        <div class="eyebrow">Quem já esteve aqui</div>
+                        <h2>Experiências que dão vontade de voltar.</h2>
+                        <p>Alguns comentários compartilhados por pessoas que realizaram seus eventos no Quintal do Lago.</p>
                     </div>
-                    <div class="pricing">
-                        <div class="price-card">
-                            <h3>Diárias e finais de semana</h3>
-                            <div class="price-note">Período padrão de uso: 08h às 22h.</div>
-                            <div class="prices">
-                                <div class="price"><span>Seg–Qui</span><strong>R$ 700</strong></div>
-                                <div class="price"><span>Sexta</span><strong>R$ 900</strong></div>
-                                <div class="price"><span>Sáb ou Dom</span><strong>R$ 900</strong></div>
-                                <div class="price"><span>Sex + Sáb</span><strong>R$ 1.600</strong></div>
-                                <div class="price"><span>Sex–Dom</span><strong>R$ 2.300</strong></div>
-                                <div class="price"><span>Natal / Ano Novo</span><strong>R$ 1.700</strong></div>
-                            </div><a class="btn primary"
-                                href="https://wa.me/5519992061218?text=Olá!%20Vim%20pelo%20site%20e%20quero%20consultar%20uma%20data%20para%20locação%20do%20Quintal%20do%20Lago."
-                                target="_blank" rel="noopener">Consultar uma data</a>
-                        </div>
-                        <div class="info-card">
-                            <h3>O que está incluído</h3>
-                            <ul>
-                                <li>Uso do espaço durante o período contratado.</li>
-                                <li>Mobiliário e estrutura disponíveis no local.</li>
-                                <li>Utensílios e equipamentos conforme inventário.</li>
-                                <li>Organização e limpeza geral do espaço.</li>
-                                <li>Internet e caixa de som disponível.</li>
-                            </ul>
-                            <p style="color:var(--muted);font:13px Arial,sans-serif">Itens especiais, fornecedores e
-                                necessidades específicas podem ser combinados antecipadamente.</p>
-                        </div>
+                    <div class="reviews-grid">
+                        <article class="review-card">
+                            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                            <p>“O espaço é incrível! Ideal para festas com crianças pequenas, ótima estrutura para os pequenos e para os adultos também. Confortável e moderna, diferente do que estamos habituados na região.”</p>
+                            <strong>Camila Camargo</strong>
+                        </article>
+                        <article class="review-card">
+                            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                            <p>“Tivemos uma ótima experiência no espaço. Minha irmã fez aniversário de 30 anos, com o tema: Vaqueira. O espaço é tão lindo que quase não gastamos com a decoração para que o espaço ficasse com o tema, bem rústico e rico em detalhes. Coube até um touro mecânico. Amamos o espaço, com certeza vale a pena a experiência.”</p>
+                            <strong>Juliane Benigno</strong>
+                        </article>
+                        <article class="review-card">
+                            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                            <p>“Fizemos o aniversário do meu filho de 2 anos e foi tudo perfeito. O espaço é realmente pensado para as crianças e todas aproveitaram muito. Além disso, é todo equipado com os utensílios de cozinha, banheiros acessíveis, fora a beleza do lugar! Com certeza voltaremos”</p>
+                            <strong>Giovana Rocha</strong>
+                        </article>
+                        <article class="review-card">
+                            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                            <p>“É um local com tudo bem novinho. Super organizado e limpo. Vale muito a pena para aniversário infantil. Da para colocar brinquedos infláveis. E ainda tem um campinho e um parquinho. Não precisa alugar mesa ( diferencial). Tem dois quartos super arrumados para os idosos descascarem. Recomendo e volto com certeza”</p>
+                            <strong>Fernanda Teixeira</strong>
+                        </article>
+                        <article class="review-card">
+                            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                            <p>“Super recomendo o espaço Quintal do Lago, Maysa nos atendeu prontamente, o local tem tudo , muito organizado, limpo, rico em detalhes!!”</p>
+                            <strong>Carolina Rodrigues</strong>
+                        </article>
                     </div>
                 </div>
             </section>
+            <section class="section" id="localizacao">
+                <div class="inner">
+                    <div class="section-head">
+                        <div class="eyebrow">Localização</div>
+                        <h2>Encontre o Quintal do Lago.</h2>
+                        <p>Consulte o mapa para visualizar a localização e traçar sua rota até o espaço.</p>
+                    </div>
+                    <div class="map-wrap">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.4887474456877!2d-47.31342472372577!3d-22.821400434826533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8a34e5fcdd0d3%3A0x3ed4854ec2458e32!2sCh%C3%A1cara%20Quintal%20do%20Lago!5e0!3m2!1spt-BR!2sbr!4v1797624155456!5m2!1spt-BR!2sbr"
+                            title="Mapa de localização do Quintal do Lago" allowfullscreen="" loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <div class="actions map-actions">
+                        <a class="btn primary" href="https://maps.app.goo.gl/gDdsuELhLjTfxuR56" target="_blank" rel="noopener">Como chegar pelo Google Maps →</a>
+                    </div>
+                </div>
+            </section>
+
             <section class="section" id="duvidas">
                 <div class="inner">
                     <div class="section-head">
